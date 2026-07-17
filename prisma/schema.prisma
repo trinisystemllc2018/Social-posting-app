@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Platform {
+  FACEBOOK
+  INSTAGRAM
+  GBP
+}
+
+enum PostStatus {
+  SCHEDULED
+  PUBLISHED
+  FAILED
+}
+
+model Post {
+  id            String     @id @default(cuid())
+  platform      Platform
+  content       String
+  imageUrl      String?
+  scheduledFor  DateTime
+  status        PostStatus @default(SCHEDULED)
+  errorMessage  String?
+  publishedAt   DateTime?
+  createdAt     DateTime   @default(now())
+}
